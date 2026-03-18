@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nutriscope — Nutrition Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #080b10;
+    --bg-card: #0e1318;
+    --bg-surface: #131a22;
+    --bg-elevated: #1a2330;
+    --accent-green: #00e5a0;
+    --accent-green-dim: rgba(0,229,160,0.12);
+    --accent-blue: #4d9fff;
+    --accent-blue-dim: rgba(77,159,255,0.12);
+    --accent-violet: #a78bfa;
+    --accent-violet-dim: rgba(167,139,250,0.12);
+    --accent-orange: #ff7c3a;
+    --text-primary: #f0f4f8;
+    --text-secondary: #7a8fa6;
+    --text-muted: #3d4f62;
+    --border: rgba(255,255,255,0.06);
+    --border-bright: rgba(255,255,255,0.12);
+    --shadow-green: 0 0 30px rgba(0,229,160,0.2);
+    --shadow-blue: 0 0 30px rgba(77,159,255,0.2);
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+background: #040608;
+display: flex;
+align-items: center;
+justify-content: center;
+min-height: 100vh;
+font-family: ‘DM Sans’, sans-serif;
+overflow: hidden;
+}
+
+/* Phone shell */
+.phone-shell {
+width: 390px;
+height: 844px;
+background: #06090e;
+border-radius: 50px;
+border: 1.5px solid rgba(255,255,255,0.1);
+box-shadow: 0 0 0 8px #0a0d12, 0 40px 120px rgba(0,0,0,0.8), inset 0 0 60px rgba(0,229,160,0.03);
+position: relative;
+overflow: hidden;
+display: flex;
+flex-direction: column;
+}
+
+/* Notch */
+.notch {
+position: absolute;
+top: 0;
+left: 50%;
+transform: translateX(-50%);
+width: 120px;
+height: 34px;
+background: #06090e;
+border-radius: 0 0 20px 20px;
+z-index: 100;
+}
+
+/* Screens */
+.screen {
+position: absolute;
+inset: 0;
+background: var(–bg-deep);
+display: flex;
+flex-direction: column;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.4s cubic-bezier(0.4,0,0.2,1), transform 0.4s cubic-bezier(0.4,0,0.2,1);
+transform: translateX(20px);
+overflow: hidden;
+}
+
+.screen.active {
+opacity: 1;
+pointer-events: all;
+transform: translateX(0);
+}
+
+.screen.exit {
+opacity: 0;
+transform: translateX(-20px);
+}
+
+/* Scrollable content */
+.scroll-content {
+flex: 1;
+overflow-y: auto;
+overflow-x: hidden;
+-webkit-overflow-scrolling: touch;
+scrollbar-width: none;
+}
+.scroll-content::-webkit-scrollbar { display: none; }
+
+/* ─── ONBOARDING ─── */
+#screen-onboarding {
+background: linear-gradient(160deg, #080f18 0%, #040608 60%);
+}
+
+.onboard-bg {
+position: absolute;
+inset: 0;
+overflow: hidden;
+}
+
+.orb {
+position: absolute;
+border-radius: 50%;
+filter: blur(80px);
+opacity: 0.35;
+}
+
+.orb-1 { width: 280px; height: 280px; background: radial-gradient(circle, #00e5a0, transparent); top: -80px; right: -60px; animation: float1 8s ease-in-out infinite; }
+.orb-2 { width: 200px; height: 200px; background: radial-gradient(circle, #4d9fff, transparent); bottom: 100px; left: -60px; animation: float2 10s ease-in-out infinite; }
+.orb-3 { width: 150px; height: 150px; background: radial-gradient(circle, #a78bfa, transparent); top: 200px; right: 20px; opacity: 0.2; animation: float3 12s ease-in-out infinite; }
+
+@keyframes float1 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-20px,20px) scale(1.05)} }
+@keyframes float2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(20px,-15px) scale(1.08)} }
+@keyframes float3 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(-10px,10px) scale(1.03)} }
+
+.onboard-content {
+position: relative;
+z-index: 10;
+padding: 80px 28px 40px;
+display: flex;
+flex-direction: column;
+height: 100%;
+}
+
+.logo-mark {
+display: flex;
+align-items: center;
+gap: 10px;
+margin-bottom: 60px;
+}
+
+.logo-icon {
+width: 42px;
+height: 42px;
+background: linear-gradient(135deg, #00e5a0, #4d9fff);
+border-radius: 14px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+box-shadow: 0 0 20px rgba(0,229,160,0.4);
+}
+
+.logo-text {
+font-family: ‘Syne’, sans-serif;
+font-weight: 800;
+font-size: 22px;
+color: var(–text-primary);
+letter-spacing: -0.5px;
+}
+
+.logo-text span { color: var(–accent-green); }
+
+.onboard-headline {
+font-family: ‘Syne’, sans-serif;
+font-weight: 800;
+font-size: 38px;
+line-height: 1.1;
+color: var(–text-primary);
+letter-spacing: -1px;
+margin-bottom: 18px;
+}
+
+.onboard-headline em {
+font-style: normal;
+background: linear-gradient(90deg, #00e5a0, #4d9fff);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+
+.onboard-sub {
+font-size: 15px;
+line-height: 1.6;
+color: var(–text-secondary);
+margin-bottom: 44px;
+}
+
+.feature-pills {
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin-bottom: 44px;
+}
+
+.pill {
+display: flex;
+align-items: center;
+gap: 14px;
+background: rgba(255,255,255,0.03);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 14px 16px;
+backdrop-filter: blur(10px);
+transition: all 0.3s;
+}
+
+.pill:hover { background: rgba(255,255,255,0.05); border-color: var(–border-bright); }
+
+.pill-icon {
+width: 38px;
+height: 38px;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+flex-shrink: 0;
+}
+
+.pill-icon.g { background: var(–accent-green-dim); box-shadow: 0 0 12px rgba(0,229,160,0.2); }
+.pill-icon.b { background: var(–accent-blue-dim); box-shadow: 0 0 12px rgba(77,159,255,0.2); }
+.pill-icon.v { background: var(–accent-violet-dim); box-shadow: 0 0 12px rgba(167,139,250,0.2); }
+
+.pill-label { font-size: 14px; color: var(–text-primary); font-weight: 500; }
+.pill-desc { font-size: 12px; color: var(–text-secondary); margin-top: 2px; }
+
+.btn-primary {
+background: linear-gradient(135deg, #00e5a0, #00b87c);
+color: #000;
+font-family: ‘Syne’, sans-serif;
+font-weight: 700;
+font-size: 16px;
+border: none;
+border-radius: 18px;
+padding: 17px;
+width: 100%;
+cursor: pointer;
+box-shadow: 0 8px 30px rgba(0,229,160,0.35);
+transition: all 0.2s;
+letter-spacing: 0.3px;
+}
+
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-ghost {
+background: transparent;
+color: var(–text-secondary);
+font-size: 14px;
+border: none;
+padding: 14px;
+width: 100%;
+cursor: pointer;
+margin-top: 10px;
+transition: color 0.2s;
+}
+
+.btn-ghost:hover { color: var(–text-primary); }
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+height: 72px;
+background: rgba(10,14,20,0.95);
+backdrop-filter: blur(20px);
+border-top: 1px solid var(–border);
+display: flex;
+align-items: center;
+justify-content: space-around;
+padding: 0 10px;
+flex-shrink: 0;
+}
+
+.nav-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 4px;
+cursor: pointer;
+padding: 8px 16px;
+border-radius: 14px;
+transition: all 0.2s;
+position: relative;
+}
+
+.nav-item:active { transform: scale(0.93); }
+
+.nav-icon { font-size: 20px; opacity: 0.4; transition: all 0.2s; }
+.nav-label { font-size: 10px; color: var(–text-muted); transition: all 0.2s; font-weight: 500; }
+
+.nav-item.active .nav-icon { opacity: 1; filter: drop-shadow(0 0 6px var(–accent-green)); }
+.nav-item.active .nav-label { color: var(–accent-green); }
+
+.nav-scan-btn {
+width: 52px;
+height: 52px;
+background: linear-gradient(135deg, #00e5a0, #4d9fff);
+border-radius: 18px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 22px;
+cursor: pointer;
+box-shadow: 0 6px 20px rgba(0,229,160,0.4);
+transition: all 0.2s;
+margin-top: -14px;
+}
+
+.nav-scan-btn:active { transform: scale(0.92); }
+
+/* ─── STATUS BAR ─── */
+.status-bar {
+height: 44px;
+padding: 12px 24px 0;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-shrink: 0;
+z-index: 10;
+}
+
+.status-time { font-size: 14px; font-weight: 600; color: var(–text-primary); }
+.status-icons { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(–text-primary); }
+
+/* ─── DASHBOARD ─── */
+#screen-dashboard { background: var(–bg-deep); }
+
+.dash-header {
+padding: 6px 24px 20px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-shrink: 0;
+}
+
+.greeting { font-size: 13px; color: var(–text-secondary); }
+.greeting-name { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 20px; color: var(–text-primary); margin-top: 1px; }
+
+.avatar {
+width: 42px;
+height: 42px;
+border-radius: 14px;
+background: linear-gradient(135deg, #00e5a0 0%, #4d9fff 100%);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+cursor: pointer;
+}
+
+.dash-scroll { padding: 0 24px 24px; }
+
+/* Calorie ring card */
+.calorie-card {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 24px;
+padding: 24px;
+margin-bottom: 16px;
+position: relative;
+overflow: hidden;
+}
+
+.calorie-card::before {
+content: ‘’;
+position: absolute;
+top: 0; right: 0;
+width: 180px; height: 180px;
+background: radial-gradient(circle, rgba(0,229,160,0.08), transparent 70%);
+border-radius: 50%;
+transform: translate(40px, -40px);
+}
+
+.calorie-top {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 20px;
+}
+
+.calorie-label { font-size: 12px; color: var(–text-secondary); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+.calorie-date { font-size: 12px; color: var(–text-muted); }
+
+.calorie-ring-area {
+display: flex;
+align-items: center;
+gap: 24px;
+}
+
+.ring-container {
+position: relative;
+width: 110px;
+height: 110px;
+flex-shrink: 0;
+}
+
+.ring-svg { transform: rotate(-90deg); }
+
+.ring-bg { fill: none; stroke: rgba(255,255,255,0.06); stroke-width: 8; }
+.ring-fill { fill: none; stroke: url(#greenGrad); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 90; transition: stroke-dashoffset 1s ease; }
+.ring-fill-blue { fill: none; stroke: url(#blueGrad); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 283; stroke-dashoffset: 200; }
+
+.ring-center {
+position: absolute;
+inset: 0;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+
+.ring-calories { font-family: ‘Syne’, sans-serif; font-weight: 800; font-size: 22px; color: var(–text-primary); line-height: 1; }
+.ring-unit { font-size: 11px; color: var(–text-secondary); margin-top: 2px; }
+
+.calorie-stats { flex: 1; }
+.stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.stat-row:last-child { margin-bottom: 0; }
+.stat-name { font-size: 13px; color: var(–text-secondary); }
+.stat-val { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 15px; }
+.stat-val.green { color: var(–accent-green); }
+.stat-val.orange { color: var(–accent-orange); }
+.stat-val.blue { color: var(–accent-blue); }
+
+/* Macro bars */
+.macro-card {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 24px;
+padding: 20px;
+margin-bottom: 16px;
+}
+
+.macro-title { font-size: 12px; color: var(–text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; font-weight: 500; }
+
+.macro-bars { display: flex; flex-direction: column; gap: 14px; }
+
+.macro-bar-row { display: flex; align-items: center; gap: 12px; }
+.macro-bar-label { font-size: 13px; color: var(–text-secondary); width: 70px; flex-shrink: 0; }
+.macro-bar-track { flex: 1; height: 6px; background: rgba(255,255,255,0.06); border-radius: 10px; overflow: hidden; }
+.macro-bar-fill { height: 100%; border-radius: 10px; transition: width 1s ease; }
+.macro-bar-fill.p { background: linear-gradient(90deg, #00e5a0, #00b87c); width: 72%; }
+.macro-bar-fill.c { background: linear-gradient(90deg, #4d9fff, #2563eb); width: 55%; }
+.macro-bar-fill.l { background: linear-gradient(90deg, #a78bfa, #7c3aed); width: 40%; }
+.macro-bar-val { font-size: 13px; color: var(–text-primary); font-weight: 500; width: 40px; text-align: right; }
+
+/* Quick meal cards */
+.section-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 14px;
+}
+
+.section-title { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 17px; color: var(–text-primary); }
+.section-link { font-size: 13px; color: var(–accent-green); cursor: pointer; }
+
+.meal-scroll {
+display: flex;
+gap: 12px;
+overflow-x: auto;
+scrollbar-width: none;
+margin: 0 -24px;
+padding: 0 24px;
+}
+.meal-scroll::-webkit-scrollbar { display: none; }
+
+.meal-card {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 16px;
+min-width: 140px;
+cursor: pointer;
+flex-shrink: 0;
+transition: all 0.2s;
+}
+
+.meal-card:active { transform: scale(0.96); }
+.meal-card:hover { border-color: var(–border-bright); }
+
+.meal-emoji { font-size: 28px; margin-bottom: 10px; }
+.meal-name { font-size: 13px; font-weight: 500; color: var(–text-primary); margin-bottom: 4px; }
+.meal-kcal { font-size: 12px; color: var(–text-secondary); }
+.meal-score { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 600; margin-top: 8px; }
+.meal-score.high { background: var(–accent-green-dim); color: var(–accent-green); }
+.meal-score.med { background: rgba(255,124,58,0.12); color: var(–accent-orange); }
+
+/* Coach tip */
+.coach-tip {
+background: linear-gradient(135deg, rgba(0,229,160,0.08), rgba(77,159,255,0.08));
+border: 1px solid rgba(0,229,160,0.2);
+border-radius: 20px;
+padding: 18px;
+display: flex;
+gap: 14px;
+align-items: flex-start;
+cursor: pointer;
+transition: all 0.2s;
+margin-top: 8px;
+}
+
+.coach-tip:hover { border-color: rgba(0,229,160,0.4); }
+
+.coach-avatar {
+width: 40px;
+height: 40px;
+background: linear-gradient(135deg, #00e5a0, #4d9fff);
+border-radius: 14px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 18px;
+flex-shrink: 0;
+}
+
+.coach-tip-text { font-size: 13px; color: var(–text-secondary); line-height: 1.5; }
+.coach-tip-text strong { color: var(–accent-green); font-weight: 500; }
+
+/* Progress card */
+.progress-card {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 24px;
+padding: 20px;
+margin-bottom: 16px;
+}
+
+.weight-display {
+display: flex;
+align-items: baseline;
+gap: 6px;
+margin-bottom: 16px;
+}
+
+.weight-num { font-family: ‘Syne’, sans-serif; font-weight: 800; font-size: 36px; color: var(–text-primary); }
+.weight-unit { font-size: 16px; color: var(–text-secondary); }
+.weight-delta { font-size: 13px; color: var(–accent-green); background: var(–accent-green-dim); padding: 3px 10px; border-radius: 8px; margin-left: 4px; }
+
+/* Sparkline chart */
+.sparkline { width: 100%; height: 60px; }
+
+/* ─── SCAN SCREEN ─── */
+#screen-scan { background: #000; }
+
+.camera-view {
+flex: 1;
+position: relative;
+overflow: hidden;
+background: #050a0f;
+}
+
+.camera-bg {
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at center, #0d1a2a 0%, #000 100%);
+}
+
+.scan-frame {
+position: absolute;
+inset: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.frame-box {
+width: 260px;
+height: 260px;
+position: relative;
+}
+
+.frame-corner {
+position: absolute;
+width: 28px;
+height: 28px;
+border-color: var(–accent-green);
+border-style: solid;
+border-width: 0;
+}
+
+.frame-corner.tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; border-radius: 4px 0 0 0; }
+.frame-corner.tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; border-radius: 0 4px 0 0; }
+.frame-corner.bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; border-radius: 0 0 0 4px; }
+.frame-corner.br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; border-radius: 0 0 4px 0; }
+
+.scan-line {
+position: absolute;
+left: 10px;
+right: 10px;
+height: 2px;
+background: linear-gradient(90deg, transparent, var(–accent-green), transparent);
+animation: scanLine 2.5s ease-in-out infinite;
+box-shadow: 0 0 10px rgba(0,229,160,0.6);
+}
+
+@keyframes scanLine {
+0% { top: 10px; opacity: 0; }
+10% { opacity: 1; }
+90% { opacity: 1; }
+100% { top: 248px; opacity: 0; }
+}
+
+.camera-overlay {
+position: absolute;
+inset: 0;
+}
+
+/* Fake plate in camera */
+.fake-plate {
+position: absolute;
+top: 50%; left: 50%;
+transform: translate(-50%, -50%);
+width: 200px;
+height: 200px;
+border-radius: 50%;
+background: radial-gradient(ellipse, #1a2530, #0d1520);
+border: 2px solid rgba(255,255,255,0.05);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 70px;
+}
+
+.camera-hints {
+position: absolute;
+bottom: 24px;
+left: 0; right: 0;
+display: flex;
+justify-content: center;
+}
+
+.hint-text {
+background: rgba(0,0,0,0.6);
+backdrop-filter: blur(12px);
+color: var(–text-secondary);
+font-size: 13px;
+padding: 10px 20px;
+border-radius: 20px;
+border: 1px solid var(–border);
+}
+
+.scan-controls {
+background: rgba(0,0,0,0.9);
+padding: 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-shrink: 0;
+}
+
+.scan-side-btn {
+width: 46px;
+height: 46px;
+border-radius: 14px;
+background: var(–bg-elevated);
+border: 1px solid var(–border);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 20px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.scan-side-btn:active { transform: scale(0.92); }
+
+.shutter-btn {
+width: 72px;
+height: 72px;
+border-radius: 50%;
+background: #fff;
+border: 3px solid rgba(255,255,255,0.3);
+cursor: pointer;
+position: relative;
+transition: all 0.15s;
+box-shadow: 0 0 0 0 rgba(0,229,160,0.5);
+}
+
+.shutter-btn:active {
+transform: scale(0.9);
+box-shadow: 0 0 0 16px rgba(0,229,160,0);
+}
+
+.shutter-btn::after {
+content: ‘’;
+position: absolute;
+inset: 6px;
+border-radius: 50%;
+background: linear-gradient(135deg, #f0f4f8, #c8d6e5);
+}
+
+/* ─── ANALYSIS RESULT ─── */
+#screen-result { background: var(–bg-deep); }
+
+.result-image {
+height: 220px;
+background: linear-gradient(135deg, #0d1a24, #0a1520);
+position: relative;
+overflow: hidden;
+flex-shrink: 0;
+}
+
+.result-food-display {
+position: absolute;
+inset: 0;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+.result-plate {
+width: 160px;
+height: 160px;
+border-radius: 50%;
+background: radial-gradient(ellipse, #1a2a36, #0d1824);
+border: 2px solid rgba(0,229,160,0.2);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 72px;
+box-shadow: 0 0 40px rgba(0,229,160,0.15);
+animation: plateIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes plateIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Detected labels */
+.detect-tag {
+position: absolute;
+background: rgba(10,20,30,0.85);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(0,229,160,0.3);
+border-radius: 10px;
+padding: 4px 10px;
+font-size: 11px;
+color: var(–accent-green);
+font-weight: 500;
+}
+
+.detect-tag.t1 { top: 32px; left: 30px; }
+.detect-tag.t2 { top: 60px; right: 24px; }
+.detect-tag.t3 { bottom: 36px; left: 50px; }
+
+/* Health score */
+.health-score-banner {
+background: linear-gradient(135deg, rgba(0,229,160,0.1), rgba(77,159,255,0.1));
+border-bottom: 1px solid rgba(0,229,160,0.15);
+padding: 14px 24px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+flex-shrink: 0;
+}
+
+.health-score-label { font-size: 12px; color: var(–text-secondary); text-transform: uppercase; letter-spacing: 1px; }
+.health-score-val { font-family: ‘Syne’, sans-serif; font-weight: 800; font-size: 28px; }
+.health-score-val.high { color: var(–accent-green); text-shadow: 0 0 20px rgba(0,229,160,0.4); }
+.health-score-badge { font-size: 11px; padding: 4px 12px; background: var(–accent-green-dim); color: var(–accent-green); border-radius: 20px; font-weight: 600; }
+
+.result-scroll { padding: 20px 24px; }
+
+/* Nutrient breakdown */
+.nutrient-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 12px;
+margin-bottom: 20px;
+}
+
+.nutrient-chip {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 18px;
+padding: 16px;
+transition: all 0.2s;
+}
+
+.nutrient-chip:hover { border-color: var(–border-bright); }
+
+.n-icon { font-size: 20px; margin-bottom: 8px; }
+.n-val { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 20px; color: var(–text-primary); }
+.n-name { font-size: 12px; color: var(–text-secondary); margin-top: 2px; }
+
+.n-chip-full {
+grid-column: 1 / -1;
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 18px;
+padding: 16px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.n-full-left { }
+.n-full-label { font-size: 12px; color: var(–text-secondary); }
+.n-full-val { font-family: ‘Syne’, sans-serif; font-weight: 800; font-size: 28px; color: var(–accent-green); }
+.n-full-sub { font-size: 11px; color: var(–text-muted); margin-top: 2px; }
+
+.calorie-visual {
+width: 80px;
+height: 80px;
+position: relative;
+}
+
+/* Feedback section */
+.feedback-card {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 20px;
+padding: 18px;
+margin-bottom: 16px;
+}
+
+.feedback-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.feedback-title { font-size: 14px; font-weight: 600; color: var(–text-primary); }
+
+.feedback-item {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 8px 0;
+border-bottom: 1px solid var(–border);
+}
+
+.feedback-item:last-child { border-bottom: none; }
+
+.fi-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.fi-dot.good { background: var(–accent-green); box-shadow: 0 0 6px rgba(0,229,160,0.6); }
+.fi-dot.warn { background: var(–accent-orange); }
+.fi-dot.info { background: var(–accent-blue); }
+.fi-text { font-size: 13px; color: var(–text-secondary); }
+
+.add-btn {
+background: linear-gradient(135deg, #00e5a0, #00b87c);
+color: #000;
+font-family: ‘Syne’, sans-serif;
+font-weight: 700;
+font-size: 16px;
+border: none;
+border-radius: 18px;
+padding: 17px;
+width: 100%;
+cursor: pointer;
+box-shadow: 0 8px 24px rgba(0,229,160,0.3);
+transition: all 0.2s;
+margin-bottom: 12px;
+}
+
+.add-btn:active { transform: scale(0.97); }
+
+/* ─── COACH SCREEN ─── */
+#screen-coach { background: var(–bg-deep); }
+
+.coach-header {
+padding: 10px 24px 16px;
+border-bottom: 1px solid var(–border);
+flex-shrink: 0;
+}
+
+.coach-header-inner {
+display: flex;
+align-items: center;
+gap: 14px;
+}
+
+.coach-header-avatar {
+width: 48px;
+height: 48px;
+background: linear-gradient(135deg, #00e5a0, #4d9fff);
+border-radius: 16px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 22px;
+box-shadow: 0 0 16px rgba(0,229,160,0.3);
+}
+
+.coach-header-name { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 17px; color: var(–text-primary); }
+.coach-header-status { font-size: 12px; color: var(–accent-green); display: flex; align-items: center; gap: 5px; }
+.status-dot { width: 6px; height: 6px; background: var(–accent-green); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.85)} }
+
+.chat-area {
+flex: 1;
+overflow-y: auto;
+padding: 20px 24px;
+display: flex;
+flex-direction: column;
+gap: 16px;
+scrollbar-width: none;
+}
+.chat-area::-webkit-scrollbar { display: none; }
+
+.chat-bubble {
+max-width: 85%;
+border-radius: 18px;
+padding: 14px 16px;
+font-size: 14px;
+line-height: 1.5;
+animation: bubbleIn 0.3s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes bubbleIn { from { transform: scale(0.85) translateY(10px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+
+.chat-bubble.coach {
+background: var(–bg-card);
+border: 1px solid var(–border);
+color: var(–text-secondary);
+align-self: flex-start;
+border-bottom-left-radius: 4px;
+}
+
+.chat-bubble.user {
+background: linear-gradient(135deg, #00c988, #009e69);
+color: #000;
+align-self: flex-end;
+border-bottom-right-radius: 4px;
+font-weight: 500;
+}
+
+.chat-bubble strong { color: var(–accent-green); font-weight: 600; }
+
+.chat-suggestion-row {
+display: flex;
+gap: 8px;
+flex-wrap: wrap;
+}
+
+.chat-suggestion {
+background: var(–bg-elevated);
+border: 1px solid var(–border-bright);
+color: var(–text-secondary);
+font-size: 12px;
+padding: 8px 14px;
+border-radius: 20px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.chat-suggestion:hover { background: var(–accent-green-dim); border-color: rgba(0,229,160,0.3); color: var(–accent-green); }
+
+.chat-input-area {
+padding: 14px 24px;
+border-top: 1px solid var(–border);
+display: flex;
+gap: 12px;
+align-items: center;
+background: var(–bg-deep);
+flex-shrink: 0;
+}
+
+.chat-input {
+flex: 1;
+background: var(–bg-elevated);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 12px 16px;
+color: var(–text-primary);
+font-size: 14px;
+font-family: ‘DM Sans’, sans-serif;
+outline: none;
+transition: border-color 0.2s;
+}
+
+.chat-input:focus { border-color: rgba(0,229,160,0.4); }
+.chat-input::placeholder { color: var(–text-muted); }
+
+.chat-send {
+width: 42px;
+height: 42px;
+background: linear-gradient(135deg, #00e5a0, #00b87c);
+border: none;
+border-radius: 14px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-size: 18px;
+transition: all 0.2s;
+box-shadow: 0 4px 12px rgba(0,229,160,0.3);
+}
+
+.chat-send:active { transform: scale(0.92); }
+
+/* ─── PROFILE ─── */
+#screen-profile { background: var(–bg-deep); }
+
+.profile-hero {
+padding: 10px 24px 24px;
+display: flex;
+flex-direction: column;
+align-items: center;
+background: linear-gradient(180deg, rgba(0,229,160,0.06) 0%, transparent 100%);
+flex-shrink: 0;
+}
+
+.profile-avatar-large {
+width: 80px;
+height: 80px;
+border-radius: 24px;
+background: linear-gradient(135deg, #00e5a0, #4d9fff);
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 36px;
+margin-bottom: 14px;
+box-shadow: 0 0 30px rgba(0,229,160,0.25);
+}
+
+.profile-name { font-family: ‘Syne’, sans-serif; font-weight: 800; font-size: 22px; color: var(–text-primary); }
+.profile-sub { font-size: 13px; color: var(–text-secondary); margin-top: 4px; }
+
+.profile-stats-row {
+display: flex;
+gap: 16px;
+margin-top: 20px;
+width: 100%;
+}
+
+.profile-stat-chip {
+flex: 1;
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 14px 12px;
+text-align: center;
+}
+
+.psc-val { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 18px; color: var(–text-primary); }
+.psc-label { font-size: 11px; color: var(–text-muted); margin-top: 3px; }
+
+.profile-scroll { padding: 20px 24px; }
+
+/* Badges */
+.badges-row {
+display: flex;
+gap: 10px;
+margin-bottom: 20px;
+overflow-x: auto;
+scrollbar-width: none;
+}
+.badges-row::-webkit-scrollbar { display: none; }
+
+.badge-chip {
+flex-shrink: 0;
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 16px;
+padding: 12px 16px;
+text-align: center;
+min-width: 80px;
+}
+
+.badge-chip.earned { border-color: rgba(0,229,160,0.3); background: var(–accent-green-dim); }
+.badge-emoji { font-size: 24px; margin-bottom: 4px; }
+.badge-name { font-size: 10px; color: var(–text-secondary); }
+
+/* Settings rows */
+.settings-group {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 20px;
+overflow: hidden;
+margin-bottom: 16px;
+}
+
+.settings-row {
+display: flex;
+align-items: center;
+padding: 15px 18px;
+border-bottom: 1px solid var(–border);
+cursor: pointer;
+transition: background 0.2s;
+}
+
+.settings-row:last-child { border-bottom: none; }
+.settings-row:hover { background: rgba(255,255,255,0.02); }
+
+.sr-icon {
+width: 34px;
+height: 34px;
+border-radius: 10px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 16px;
+margin-right: 14px;
+flex-shrink: 0;
+}
+
+.sr-label { font-size: 14px; color: var(–text-primary); flex: 1; }
+.sr-val { font-size: 13px; color: var(–text-secondary); }
+.sr-arrow { font-size: 14px; color: var(–text-muted); margin-left: 8px; }
+
+/* ─── HISTORY ─── */
+#screen-history { background: var(–bg-deep); }
+
+.history-header {
+padding: 10px 24px 16px;
+flex-shrink: 0;
+}
+
+.history-scroll { padding: 0 24px 24px; }
+
+.streak-banner {
+background: linear-gradient(135deg, rgba(255,124,58,0.1), rgba(255,180,0,0.1));
+border: 1px solid rgba(255,124,58,0.2);
+border-radius: 20px;
+padding: 16px 18px;
+display: flex;
+align-items: center;
+gap: 14px;
+margin-bottom: 20px;
+}
+
+.streak-emoji { font-size: 32px; }
+.streak-text strong { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 16px; color: var(–text-primary); display: block; }
+.streak-text span { font-size: 13px; color: var(–text-secondary); }
+
+.day-group { margin-bottom: 20px; }
+.day-label { font-size: 12px; color: var(–text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 500; }
+
+.history-item {
+background: var(–bg-card);
+border: 1px solid var(–border);
+border-radius: 18px;
+padding: 14px 16px;
+display: flex;
+align-items: center;
+gap: 14px;
+margin-bottom: 10px;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.history-item:hover { border-color: var(–border-bright); }
+.history-item:active { transform: scale(0.98); }
+
+.hi-emoji { font-size: 32px; flex-shrink: 0; }
+.hi-info { flex: 1; }
+.hi-name { font-size: 14px; font-weight: 500; color: var(–text-primary); }
+.hi-time { font-size: 12px; color: var(–text-muted); margin-top: 2px; }
+.hi-right { text-align: right; }
+.hi-kcal { font-family: ‘Syne’, sans-serif; font-weight: 700; font-size: 16px; color: var(–text-primary); }
+.hi-score { font-size: 11px; padding: 2px 8px; border-radius: 8px; margin-top: 4px; display: inline-block; }
+.hi-score.good { background: var(–accent-green-dim); color: var(–accent-green); }
+.hi-score.ok { background: rgba(255,124,58,0.12); color: var(–accent-orange); }
+
+/* ─── LOADING OVERLAY ─── */
+.scan-loading {
+position: absolute;
+inset: 0;
+background: rgba(4,6,8,0.92);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+z-index: 50;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.3s;
+backdrop-filter: blur(10px);
+}
+
+.scan-loading.visible {
+opacity: 1;
+pointer-events: all;
+}
+
+.loading-ring {
+width: 80px;
+height: 80px;
+border: 3px solid rgba(0,229,160,0.15);
+border-top-color: var(–accent-green);
+border-radius: 50%;
+animation: spin 0.8s linear infinite;
+margin-bottom: 20px;
+box-shadow: 0 0 20px rgba(0,229,160,0.2);
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text { color: var(–text-secondary); font-size: 14px; }
+.loading-text strong { color: var(–accent-green); display: block; font-size: 16px; margin-bottom: 4px; font-family: ‘Syne’, sans-serif; font-weight: 700; }
+
+/* ─── Back button ─── */
+.back-btn {
+width: 36px;
+height: 36px;
+background: var(–bg-elevated);
+border: 1px solid var(–border);
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+font-size: 16px;
+transition: all 0.2s;
+flex-shrink: 0;
+}
+
+.back-btn:active { transform: scale(0.92); }
+
+.screen-header {
+padding: 10px 24px 0;
+display: flex;
+align-items: center;
+gap: 14px;
+flex-shrink: 0;
+}
+
+.screen-header-title {
+font-family: ‘Syne’, sans-serif;
+font-weight: 700;
+font-size: 18px;
+color: var(–text-primary);
+}
+
+/* Decorative background elements */
+.bg-grid {
+position: absolute;
+inset: 0;
+background-image: linear-gradient(rgba(0,229,160,0.02) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,229,160,0.02) 1px, transparent 1px);
+background-size: 40px 40px;
+pointer-events: none;
+}
+
+/* Tip toast */
+.toast {
+position: absolute;
+bottom: 80px;
+left: 20px;
+right: 20px;
+background: var(–bg-elevated);
+border: 1px solid rgba(0,229,160,0.3);
+border-radius: 16px;
+padding: 14px 16px;
+display: flex;
+align-items: center;
+gap: 10px;
+z-index: 200;
+font-size: 13px;
+color: var(–text-secondary);
+transform: translateY(20px);
+opacity: 0;
+transition: all 0.4s cubic-bezier(0.34,1.56,0.64,1);
+box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+pointer-events: none;
+}
+
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 18px; flex-shrink: 0; }
+</style>
+
+</head>
+<body>
+
+<div class="phone-shell">
+  <div class="notch"></div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 1: ONBOARDING
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="screen active" id="screen-onboarding">
+    <div class="onboard-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="onboard-content">
+      <div class="logo-mark">
+        <div class="logo-icon">🔬</div>
+        <div class="logo-text">Nutri<span>scope</span></div>
+      </div>
+
+```
+  <div class="onboard-headline">Nutrition<br><em>intelligente.</em><br>Résultats réels.</div>
+  <div class="onboard-sub">Photographiez vos repas, obtenez une analyse nutritionnelle instantanée et un coaching personnalisé basé sur l'IA.</div>
+
+  <div class="feature-pills">
+    <div class="pill">
+      <div class="pill-icon g">📸</div>
+      <div>
+        <div class="pill-label">Analyse photo IA</div>
+        <div class="pill-desc">Identifie calories & macros en 2 secondes</div>
+      </div>
+    </div>
+    <div class="pill">
+      <div class="pill-icon b">🔥</div>
+      <div>
+        <div class="pill-label">Déficit calorique smart</div>
+        <div class="pill-desc">Calcul personnalisé selon votre profil</div>
+      </div>
+    </div>
+    <div class="pill">
+      <div class="pill-icon v">🤖</div>
+      <div>
+        <div class="pill-label">Coach nutrition IA</div>
+        <div class="pill-desc">Conseils adaptatifs en temps réel</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-primary" onclick="goTo('screen-dashboard')">Commencer gratuitement →</button>
+  <button class="btn-ghost">J'ai déjà un compte</button>
+</div>
+```
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 2: DASHBOARD
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="screen" id="screen-dashboard">
+    <div class="bg-grid"></div>
+
+```
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <span class="status-icons">📶 🔋</span>
+</div>
+
+<div class="dash-header">
+  <div>
+    <div class="greeting">Bonjour 👋</div>
+    <div class="greeting-name">Sophie</div>
+  </div>
+  <div class="avatar" onclick="goTo('screen-profile')">👩</div>
+</div>
+
+<div class="scroll-content">
+  <div class="dash-scroll">
+
+    <!-- Calorie Ring -->
+    <div class="calorie-card">
+      <div class="calorie-top">
+        <div>
+          <div class="calorie-label">Calories aujourd'hui</div>
+        </div>
+        <div class="calorie-date">Mer 18 mars</div>
+      </div>
+      <div class="calorie-ring-area">
+        <div class="ring-container">
+          <svg class="ring-svg" width="110" height="110" viewBox="0 0 110 110">
+            <defs>
+              <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#00e5a0"/>
+                <stop offset="100%" style="stop-color:#4d9fff"/>
+              </linearGradient>
+              <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#a78bfa"/>
+                <stop offset="100%" style="stop-color:#7c3aed"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="55" cy="55" r="45"/>
+            <circle class="ring-fill" cx="55" cy="55" r="45"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-calories">1 420</div>
+            <div class="ring-unit">/ 1 800 kcal</div>
+          </div>
+        </div>
+        <div class="calorie-stats">
+          <div class="stat-row">
+            <div class="stat-name">Consommées</div>
+            <div class="stat-val green">1 420</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-name">Restantes</div>
+            <div class="stat-val blue">380</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-name">Brûlées</div>
+            <div class="stat-val orange">240</div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-name">Déficit net</div>
+            <div class="stat-val green">−620</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Macros -->
+    <div class="macro-card">
+      <div class="macro-title">Macronutriments</div>
+      <div class="macro-bars">
+        <div class="macro-bar-row">
+          <div class="macro-bar-label">Protéines</div>
+          <div class="macro-bar-track"><div class="macro-bar-fill p"></div></div>
+          <div class="macro-bar-val" style="color:var(--accent-green)">86g</div>
+        </div>
+        <div class="macro-bar-row">
+          <div class="macro-bar-label">Glucides</div>
+          <div class="macro-bar-track"><div class="macro-bar-fill c"></div></div>
+          <div class="macro-bar-val" style="color:var(--accent-blue)">148g</div>
+        </div>
+        <div class="macro-bar-row">
+          <div class="macro-bar-label">Lipides</div>
+          <div class="macro-bar-track"><div class="macro-bar-fill l"></div></div>
+          <div class="macro-bar-val" style="color:var(--accent-violet)">42g</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress weight -->
+    <div class="progress-card">
+      <div class="section-header">
+        <div class="section-title">Progression poids</div>
+        <div class="section-link" onclick="goTo('screen-history')">Historique →</div>
+      </div>
+      <div class="weight-display">
+        <div class="weight-num">72.4</div>
+        <div class="weight-unit">kg</div>
+        <div class="weight-delta">−0.8 kg</div>
+      </div>
+      <svg class="sparkline" viewBox="0 0 342 60" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#00e5a0" stop-opacity="0.3"/>
+            <stop offset="100%" stop-color="#00e5a0" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0 48 L40 44 L80 46 L120 40 L160 38 L200 34 L240 30 L280 26 L342 20" fill="none" stroke="url(#greenGrad)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M0 48 L40 44 L80 46 L120 40 L160 38 L200 34 L240 30 L280 26 L342 20 L342 60 L0 60 Z" fill="url(#sparkGrad)"/>
+        <circle cx="342" cy="20" r="4" fill="#00e5a0" filter="url(#glow)"/>
+      </svg>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;">
+        <div style="font-size:11px;color:var(--text-muted)">Il y a 2 sem.</div>
+        <div style="font-size:11px;color:var(--text-muted)">Aujourd'hui</div>
+      </div>
+    </div>
+
+    <!-- Quick add meals -->
+    <div style="margin-bottom:16px">
+      <div class="section-header">
+        <div class="section-title">Repas du jour</div>
+        <div class="section-link">+ Ajouter</div>
+      </div>
+      <div class="meal-scroll">
+        <div class="meal-card" onclick="goTo('screen-result')">
+          <div class="meal-emoji">🥗</div>
+          <div class="meal-name">Salade César</div>
+          <div class="meal-kcal">320 kcal</div>
+          <div class="meal-score high">Score 87</div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-emoji">🍳</div>
+          <div class="meal-name">Œufs brouillés</div>
+          <div class="meal-kcal">210 kcal</div>
+          <div class="meal-score high">Score 91</div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-emoji">🍌</div>
+          <div class="meal-name">Banane + noix</div>
+          <div class="meal-kcal">180 kcal</div>
+          <div class="meal-score med">Score 74</div>
+        </div>
+        <div class="meal-card">
+          <div class="meal-emoji">☕</div>
+          <div class="meal-name">Café latte</div>
+          <div class="meal-kcal">95 kcal</div>
+          <div class="meal-score med">Score 65</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Coach tip -->
+    <div class="coach-tip" onclick="goTo('screen-coach')">
+      <div class="coach-avatar">🤖</div>
+      <div>
+        <div style="font-size:11px;color:var(--text-muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.8px;font-weight:500">NOVA · Coach IA</div>
+        <div class="coach-tip-text">Excellent début ! Tu es à <strong>79% de ton objectif</strong>. Ce soir, privilégie une source de protéines maigres pour rester dans ton déficit. 💪</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="goTo('screen-dashboard')">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">Accueil</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-history')">
+    <div class="nav-icon">📋</div>
+    <div class="nav-label">Historique</div>
+  </div>
+  <div class="nav-scan-btn" onclick="goTo('screen-scan')">📸</div>
+  <div class="nav-item" onclick="goTo('screen-coach')">
+    <div class="nav-icon">🤖</div>
+    <div class="nav-label">Coach</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-profile')">
+    <div class="nav-icon">👤</div>
+    <div class="nav-label">Profil</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 3: SCAN
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="screen" id="screen-scan">
+    <div class="status-bar" style="position:absolute;top:0;left:0;right:0;z-index:10;background:linear-gradient(to bottom,rgba(0,0,0,0.5),transparent)">
+      <span class="status-time" style="color:white">9:41</span>
+      <span class="status-icons" style="color:white">📶 🔋</span>
+    </div>
+
+```
+<div class="camera-view">
+  <div class="camera-bg"></div>
+  <div class="camera-overlay">
+    <div class="fake-plate">🍜</div>
+  </div>
+  <div class="scan-frame">
+    <div class="frame-box">
+      <div class="frame-corner tl"></div>
+      <div class="frame-corner tr"></div>
+      <div class="frame-corner bl"></div>
+      <div class="frame-corner br"></div>
+      <div class="scan-line"></div>
+    </div>
+  </div>
+  <div class="camera-hints">
+    <div class="hint-text">📐 Centrez votre assiette dans le cadre</div>
+  </div>
+</div>
+
+<div class="scan-controls">
+  <div class="scan-side-btn" onclick="goTo('screen-dashboard')">✕</div>
+  <div class="shutter-btn" id="shutterBtn" onclick="triggerScan()"></div>
+  <div class="scan-side-btn">🖼️</div>
+</div>
+
+<!-- Loading overlay -->
+<div class="scan-loading" id="scanLoading">
+  <div class="loading-ring"></div>
+  <div class="loading-text">
+    <strong>Analyse en cours...</strong>
+    Identification des aliments
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 4: RESULT
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="screen" id="screen-result">
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <span class="status-icons">📶 🔋</span>
+    </div>
+
+```
+<div class="screen-header">
+  <div class="back-btn" onclick="goTo('screen-dashboard')">←</div>
+  <div class="screen-header-title">Analyse nutritionnelle</div>
+</div>
+
+<div class="result-image">
+  <div class="result-food-display">
+    <div class="result-plate">🍜</div>
+  </div>
+  <div class="detect-tag t1">🍝 Pâtes</div>
+  <div class="detect-tag t2">🧀 Fromage</div>
+  <div class="detect-tag t3">🌿 Basilic</div>
+</div>
+
+<div class="health-score-banner">
+  <div>
+    <div class="health-score-label">Score santé</div>
+    <div class="health-score-val high">72</div>
+  </div>
+  <div class="health-score-badge">✓ Équilibré</div>
+</div>
+
+<div class="scroll-content">
+  <div class="result-scroll">
+
+    <!-- Main calorie chip + macros -->
+    <div class="nutrient-grid">
+      <div class="n-chip-full">
+        <div class="n-full-left">
+          <div class="n-full-label">Calories totales</div>
+          <div class="n-full-val">485 kcal</div>
+          <div class="n-full-sub">27% de votre objectif journalier</div>
+        </div>
+        <svg class="calorie-visual" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="34" fill="none" stroke="rgba(0,229,160,0.1)" stroke-width="7"/>
+          <circle cx="40" cy="40" r="34" fill="none" stroke="#00e5a0" stroke-width="7" stroke-linecap="round"
+            stroke-dasharray="213" stroke-dashoffset="155" transform="rotate(-90 40 40)"/>
+          <text x="40" y="43" text-anchor="middle" fill="#f0f4f8" font-size="12" font-weight="700" font-family="Syne">27%</text>
+        </svg>
+      </div>
+
+      <div class="nutrient-chip">
+        <div class="n-icon">💪</div>
+        <div class="n-val" style="color:var(--accent-green)">24g</div>
+        <div class="n-name">Protéines</div>
+      </div>
+      <div class="nutrient-chip">
+        <div class="n-icon">⚡</div>
+        <div class="n-val" style="color:var(--accent-blue)">68g</div>
+        <div class="n-name">Glucides</div>
+      </div>
+      <div class="nutrient-chip">
+        <div class="n-icon">🫒</div>
+        <div class="n-val" style="color:var(--accent-violet)">14g</div>
+        <div class="n-name">Lipides</div>
+      </div>
+      <div class="nutrient-chip">
+        <div class="n-icon">🌾</div>
+        <div class="n-val" style="color:var(--accent-orange)">3.2g</div>
+        <div class="n-name">Fibres</div>
+      </div>
+    </div>
+
+    <!-- Feedback -->
+    <div class="feedback-card">
+      <div class="feedback-header">
+        <div style="font-size:18px">🤖</div>
+        <div class="feedback-title">Analyse de Nova</div>
+      </div>
+      <div class="feedback-item">
+        <div class="fi-dot good"></div>
+        <div class="fi-text">Bonne source de glucides complexes pour l'énergie</div>
+      </div>
+      <div class="feedback-item">
+        <div class="fi-dot good"></div>
+        <div class="fi-text">Protéines correctes, dans l'objectif journalier</div>
+      </div>
+      <div class="feedback-item">
+        <div class="fi-dot warn"></div>
+        <div class="fi-text">Lipides un peu élevés — pensez à réduire le fromage</div>
+      </div>
+      <div class="feedback-item">
+        <div class="fi-dot info"></div>
+        <div class="fi-text">Astuce : ajoutez des légumes verts pour plus de fibres</div>
+      </div>
+    </div>
+
+    <!-- Alternatives -->
+    <div class="feedback-card">
+      <div class="feedback-header">
+        <div style="font-size:18px">✨</div>
+        <div class="feedback-title">Alternatives plus légères</div>
+      </div>
+      <div class="feedback-item">
+        <div class="fi-dot info"></div>
+        <div class="fi-text"><strong style="color:var(--text-primary)">Pâtes de courgette</strong> — économisez 120 kcal</div>
+      </div>
+      <div class="feedback-item">
+        <div class="fi-dot info"></div>
+        <div class="fi-text"><strong style="color:var(--text-primary)">Sauce tomate légère</strong> — économisez 80 kcal</div>
+      </div>
+    </div>
+
+    <button class="add-btn">+ Ajouter à mon journal</button>
+    <button class="btn-ghost" onclick="goTo('screen-scan')">📸 Rescanner</button>
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" onclick="goTo('screen-dashboard')">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">Accueil</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-history')">
+    <div class="nav-icon">📋</div>
+    <div class="nav-label">Historique</div>
+  </div>
+  <div class="nav-scan-btn" onclick="goTo('screen-scan')">📸</div>
+  <div class="nav-item active" onclick="goTo('screen-result')">
+    <div class="nav-icon">🔍</div>
+    <div class="nav-label">Analyse</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-profile')">
+    <div class="nav-icon">👤</div>
+    <div class="nav-label">Profil</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 5: COACH
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="screen" id="screen-coach">
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <span class="status-icons">📶 🔋</span>
+    </div>
+
+```
+<div class="coach-header">
+  <div class="coach-header-inner">
+    <div class="coach-header-avatar">🤖</div>
+    <div>
+      <div class="coach-header-name">Nova — Coach IA</div>
+      <div class="coach-header-status"><div class="status-dot"></div> En ligne · Répond instantanément</div>
+    </div>
+  </div>
+</div>
+
+<div class="chat-area" id="chatArea">
+  <div class="chat-bubble coach">
+    Bonjour Sophie 👋 Je suis <strong>Nova</strong>, ton coach nutrition IA.<br><br>
+    Tu es à <strong>79% de ton objectif calorique</strong> aujourd'hui — excellent travail ! Comment puis-je t'aider ?
+  </div>
+  <div class="chat-suggestion-row">
+    <div class="chat-suggestion" onclick="sendSuggestion(this)">🍽️ Idées dîner</div>
+    <div class="chat-suggestion" onclick="sendSuggestion(this)">📊 Mon bilan</div>
+    <div class="chat-suggestion" onclick="sendSuggestion(this)">💡 Conseils</div>
+    <div class="chat-suggestion" onclick="sendSuggestion(this)">🎯 Objectifs</div>
+  </div>
+  <div class="chat-bubble user">Idées dîner ce soir ?</div>
+  <div class="chat-bubble coach">
+    Parfait ! Il te reste environ <strong>380 kcal</strong> pour ce soir. Voici mes suggestions :<br><br>
+    🥦 <strong>Blanc de poulet + légumes vapeur</strong> — ~320 kcal, riche en protéines<br>
+    🐟 <strong>Saumon + quinoa</strong> — ~360 kcal, oméga-3 +++<br>
+    🥗 <strong>Salade de lentilles</strong> — ~280 kcal, fibres et protéines végétales<br><br>
+    Je recommande le saumon : tu manques un peu d'oméga-3 cette semaine 🎯
+  </div>
+</div>
+
+<div class="chat-input-area">
+  <input class="chat-input" id="chatInput" placeholder="Pose ta question à Nova..." onkeypress="handleChatKey(event)"/>
+  <button class="chat-send" onclick="sendMessage()">↑</button>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" onclick="goTo('screen-dashboard')">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">Accueil</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-history')">
+    <div class="nav-icon">📋</div>
+    <div class="nav-label">Historique</div>
+  </div>
+  <div class="nav-scan-btn" onclick="goTo('screen-scan')">📸</div>
+  <div class="nav-item active">
+    <div class="nav-icon">🤖</div>
+    <div class="nav-label">Coach</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-profile')">
+    <div class="nav-icon">👤</div>
+    <div class="nav-label">Profil</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 6: HISTORY
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="screen" id="screen-history">
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <span class="status-icons">📶 🔋</span>
+    </div>
+
+```
+<div class="history-header">
+  <div class="section-title" style="font-size:22px">Journal alimentaire</div>
+</div>
+
+<div class="scroll-content">
+  <div class="history-scroll">
+
+    <!-- Streak -->
+    <div class="streak-banner">
+      <div class="streak-emoji">🔥</div>
+      <div class="streak-text">
+        <strong>12 jours de streak !</strong>
+        <span>Continuez comme ça — vous êtes en feu !</span>
+      </div>
+    </div>
+
+    <!-- Today -->
+    <div class="day-group">
+      <div class="day-label">Aujourd'hui — 1 420 kcal</div>
+      <div class="history-item" onclick="goTo('screen-result')">
+        <div class="hi-emoji">☕</div>
+        <div class="hi-info">
+          <div class="hi-name">Café latte</div>
+          <div class="hi-time">8:14</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-kcal">95</div>
+          <div class="hi-score ok">Score 65</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="hi-emoji">🍳</div>
+        <div class="hi-info">
+          <div class="hi-name">Œufs brouillés, toast</div>
+          <div class="hi-time">8:45 · Petit-déjeuner</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-kcal">380</div>
+          <div class="hi-score good">Score 88</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="hi-emoji">🥗</div>
+        <div class="hi-info">
+          <div class="hi-name">Salade César + poulet</div>
+          <div class="hi-time">12:30 · Déjeuner</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-kcal">520</div>
+          <div class="hi-score good">Score 82</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="hi-emoji">🍌</div>
+        <div class="hi-info">
+          <div class="hi-name">Banane + amandes</div>
+          <div class="hi-time">16:00 · Collation</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-kcal">210</div>
+          <div class="hi-score good">Score 91</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="hi-emoji">🍜</div>
+        <div class="hi-info">
+          <div class="hi-name">Pâtes carbonara</div>
+          <div class="hi-time">19:30 · Dîner</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-kcal">485</div>
+          <div class="hi-score ok">Score 72</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yesterday -->
+    <div class="day-group">
+      <div class="day-label">Hier — 1 680 kcal ✓</div>
+      <div class="history-item">
+        <div class="hi-emoji">🥑</div>
+        <div class="hi-info">
+          <div class="hi-name">Bowl avocat saumon</div>
+          <div class="hi-time">12:15 · Déjeuner</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-kcal">610</div>
+          <div class="hi-score good">Score 94</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="hi-emoji">🐟</div>
+        <div class="hi-info">
+          <div class="hi-name">Saumon grillé + quinoa</div>
+          <div class="hi-time">19:45 · Dîner</div>
+        </div>
+        <div class="hi-right">
+          <div class="hi-kcal">430</div>
+          <div class="hi-score good">Score 96</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" onclick="goTo('screen-dashboard')">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">Accueil</div>
+  </div>
+  <div class="nav-item active">
+    <div class="nav-icon">📋</div>
+    <div class="nav-label">Historique</div>
+  </div>
+  <div class="nav-scan-btn" onclick="goTo('screen-scan')">📸</div>
+  <div class="nav-item" onclick="goTo('screen-coach')">
+    <div class="nav-icon">🤖</div>
+    <div class="nav-label">Coach</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-profile')">
+    <div class="nav-icon">👤</div>
+    <div class="nav-label">Profil</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       SCREEN 7: PROFILE
+  ══════════════════════════════════════════════════════════ -->
+
+  <div class="screen" id="screen-profile">
+    <div class="status-bar">
+      <span class="status-time">9:41</span>
+      <span class="status-icons">📶 🔋</span>
+    </div>
+
+```
+<div class="scroll-content">
+  <div class="profile-hero">
+    <div class="profile-avatar-large">👩</div>
+    <div class="profile-name">Sophie Martin</div>
+    <div class="profile-sub">🎯 Perte de poids progressive · Semaine 3</div>
+    <div class="profile-stats-row">
+      <div class="profile-stat-chip">
+        <div class="psc-val" style="color:var(--accent-green)">12</div>
+        <div class="psc-label">Jours streak</div>
+      </div>
+      <div class="profile-stat-chip">
+        <div class="psc-val">−2.1</div>
+        <div class="psc-label">kg perdus</div>
+      </div>
+      <div class="profile-stat-chip">
+        <div class="psc-val" style="color:var(--accent-blue)">87</div>
+        <div class="psc-label">Repas scannés</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="profile-scroll">
+
+    <!-- Badges -->
+    <div class="section-header">
+      <div class="section-title">Badges obtenus</div>
+      <div class="section-link">Voir tout →</div>
+    </div>
+    <div class="badges-row" style="margin-bottom:20px">
+      <div class="badge-chip earned">
+        <div class="badge-emoji">🔥</div>
+        <div class="badge-name">12 jours</div>
+      </div>
+      <div class="badge-chip earned">
+        <div class="badge-emoji">📸</div>
+        <div class="badge-name">Photographe</div>
+      </div>
+      <div class="badge-chip earned">
+        <div class="badge-emoji">🥗</div>
+        <div class="badge-name">Végétalien</div>
+      </div>
+      <div class="badge-chip">
+        <div class="badge-emoji">🏆</div>
+        <div class="badge-name" style="color:var(--text-muted)">30 jours</div>
+      </div>
+      <div class="badge-chip">
+        <div class="badge-emoji">⚖️</div>
+        <div class="badge-name" style="color:var(--text-muted)">−5 kg</div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="section-title" style="margin-bottom:14px">Mon profil</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="sr-icon" style="background:var(--accent-green-dim)">🎯</div>
+        <div class="sr-label">Objectif calorique</div>
+        <div class="sr-val">1 800 kcal</div>
+        <div class="sr-arrow">›</div>
+      </div>
+      <div class="settings-row">
+        <div class="sr-icon" style="background:var(--accent-blue-dim)">⚖️</div>
+        <div class="sr-label">Poids actuel</div>
+        <div class="sr-val">72.4 kg</div>
+        <div class="sr-arrow">›</div>
+      </div>
+      <div class="settings-row">
+        <div class="sr-icon" style="background:var(--accent-violet-dim)">🏃</div>
+        <div class="sr-label">Niveau d'activité</div>
+        <div class="sr-val">Modéré</div>
+        <div class="sr-arrow">›</div>
+      </div>
+      <div class="settings-row">
+        <div class="sr-icon" style="background:rgba(255,124,58,0.12)">📉</div>
+        <div class="sr-label">Mode perte</div>
+        <div class="sr-val">Progressive</div>
+        <div class="sr-arrow">›</div>
+      </div>
+    </div>
+
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="sr-icon" style="background:var(--bg-elevated)">🔔</div>
+        <div class="sr-label">Rappels repas</div>
+        <div class="sr-val">Activés</div>
+        <div class="sr-arrow">›</div>
+      </div>
+      <div class="settings-row">
+        <div class="sr-icon" style="background:var(--bg-elevated)">🌙</div>
+        <div class="sr-label">Mode sombre</div>
+        <div class="sr-val">Auto</div>
+        <div class="sr-arrow">›</div>
+      </div>
+      <div class="settings-row">
+        <div class="sr-icon" style="background:var(--bg-elevated)">💎</div>
+        <div class="sr-label">Nutriscope Pro</div>
+        <div class="sr-val" style="color:var(--accent-green)">Actif</div>
+        <div class="sr-arrow">›</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-item" onclick="goTo('screen-dashboard')">
+    <div class="nav-icon">🏠</div>
+    <div class="nav-label">Accueil</div>
+  </div>
+  <div class="nav-item" onclick="goTo('screen-history')">
+    <div class="nav-icon">📋</div>
+    <div class="nav-label">Historique</div>
+  </div>
+  <div class="nav-scan-btn" onclick="goTo('screen-scan')">📸</div>
+  <div class="nav-item" onclick="goTo('screen-coach')">
+    <div class="nav-icon">🤖</div>
+    <div class="nav-label">Coach</div>
+  </div>
+  <div class="nav-item active">
+    <div class="nav-icon">👤</div>
+    <div class="nav-label">Profil</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- Global Toast -->
+
+  <div class="toast" id="globalToast">
+    <span class="toast-icon">✅</span>
+    <span id="toastMsg">Repas ajouté à votre journal !</span>
+  </div>
+
+</div>
+
+<script>
+  let currentScreen = 'screen-onboarding';
+
+  function goTo(screenId) {
+    const prev = document.getElementById(currentScreen);
+    const next = document.getElementById(screenId);
+    if (!next || screenId === currentScreen) return;
+
+    prev.classList.remove('active');
+    prev.classList.add('exit');
+    setTimeout(() => prev.classList.remove('exit'), 400);
+
+    next.classList.add('active');
+    currentScreen = screenId;
+  }
+
+  function triggerScan() {
+    const loading = document.getElementById('scanLoading');
+    loading.classList.add('visible');
+    setTimeout(() => {
+      loading.classList.remove('visible');
+      goTo('screen-result');
+    }, 2200);
+  }
+
+  // Add meal toast
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      showToast('✅', 'Repas ajouté à votre journal !');
+      setTimeout(() => goTo('screen-dashboard'), 1200);
+    });
+  });
+
+  function showToast(icon, msg) {
+    const toast = document.getElementById('globalToast');
+    const toastIcon = toast.querySelector('.toast-icon');
+    document.getElementById('toastMsg').textContent = msg;
+    toastIcon.textContent = icon;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  // Coach chat
+  const coachResponses = [
+    "Super question ! Pour optimiser ton déficit, je te conseille de privilégier les protéines au dîner. Cela aide à préserver la masse musculaire tout en perdant du gras. 🎯",
+    "Bonne idée ! N'oublie pas de t'hydrater — 2L d'eau par jour aide la perte de poids en boostant le métabolisme de 3-4%. 💧",
+    "D'après tes habitudes alimentaires des 7 derniers jours, tu es très régulière sur le petit-déjeuner. Continue comme ça, c'est la clé du succès sur le long terme ! 🌟",
+    "Tu as atteint 87% de ton objectif protéines aujourd'hui. Encore un peu d'effort ce soir et tu boucles ta journée parfaitement ! 💪"
+  ];
+
+  let responseIdx = 0;
+
+  function sendSuggestion(el) {
+    const text = el.textContent.trim();
+    addChatBubble(text, 'user');
+    el.closest('.chat-suggestion-row')?.remove();
+    setTimeout(() => {
+      addChatBubble(coachResponses[responseIdx % coachResponses.length], 'coach');
+      responseIdx++;
+    }, 800);
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addChatBubble(text, 'user');
+    input.value = '';
+    setTimeout(() => {
+      addChatBubble(coachResponses[responseIdx % coachResponses.length], 'coach');
+      responseIdx++;
+    }, 900);
+  }
+
+  function handleChatKey(e) {
+    if (e.key === 'Enter') sendMessage();
+  }
+
+  function addChatBubble(text, type) {
+    const chatArea = document.getElementById('chatArea');
+    const bubble = document.createElement('div');
+    bubble.className = `chat-bubble ${type}`;
+    bubble.innerHTML = text;
+    chatArea.appendChild(bubble);
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+</script>
+
+</body>
+</html>
